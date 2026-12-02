@@ -11,7 +11,7 @@
   <header>
     <h1>Pneumonia Classification Using Chest X-ray Images</h1>
     <p class="desc">A customized convolutional neural network, trained from scratch on a limited and balanced chest X-ray dataset, classifies an uploaded image as <strong>Normal</strong> or <strong>Pneumonia</strong>. The model runs in your browser with TensorFlow.js, so the image is not sent to any server.</p>
-    <p class="author">Vladyslav Kovalenko &middot; UID 48995</p>
+    <p class="author">Vladyslav Kovalenko &middot; UID 48995 &middot; <a href="https://github.com/vldvslv/pneumonia-cnn-kovalenko" target="_blank" rel="noopener">GitHub repository</a> &middot; <a href="https://colab.research.google.com/drive/1C55UeK7mZUalgtsMQVNgj77UJFHgvj8L" target="_blank" rel="noopener">Colab notebook</a></p>
   </header>
 
   <div class="grid">
@@ -40,7 +40,7 @@
           <li>Input: 128 &times; 128 grayscale image, pixel values divided by 255.</li>
           <li>Four convolution blocks (32, 64, 128, 128 filters; Conv 3&times;3, batch normalization, ReLU, max pooling 2&times;2), Flatten, Dropout 0.5, Dense 128 (ReLU), Dropout 0.3, Dense 1 (Sigmoid).</li>
           <li>Output: probability of Pneumonia; Normal = 1 &minus; that probability; threshold 0.5.</li>
-          <li id="testMetrics">Trained on 280 images, validated on 60, tested on 60 independent images.</li>
+          <li>Trained on 280 images, validated on 60, tested on 60 independent images: accuracy 0.9333, precision 0.8824, recall 1.0000, specificity 0.8667, F1-score 0.9375 (Pneumonia = positive class).</li>
         </ul>
       </details>
     </section>
