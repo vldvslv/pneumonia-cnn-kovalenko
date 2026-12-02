@@ -35,13 +35,13 @@ Input 128 × 128 × 1 (grayscale, pixels / 255). Four blocks Conv 3×3 → Batch
 | Specificity | 0.8667 |
 | F1-score | 0.9375 |
 | Confusion matrix | TP 30, TN 26, FP 4, FN 0 |
-| Training time (T4 GPU) | 46.8 s, 30 epochs (best epoch 20) |
+| Training time (T4 GPU) | 45.5 s, 30 epochs (best epoch 20) |
 | Model size | 14.84 MB `.keras` (weights only: 4.92 MB) |
-| Inference time per image | 19.7 ms (T4 GPU), 43.61 ms (Colab CPU) |
+| Inference time per image | 16.49 ms (T4 GPU), 32.51 ms (Colab CPU) |
 
 ## Deployment
 
-Hugging Face Spaces with the Gradio SDK requires a paid plan, so the public application is a free static Space. It rebuilds the same architecture in TensorFlow.js, loads the trained weights and applies the same preprocessing, so the model runs in the browser. On the four test images the deployed app gives the same predictions as the notebook.
+Creating a Gradio Space on CPU hardware requires a paid Hugging Face plan (free accounts only get Gradio Spaces on ZeroGPU), so the public application is a free static Space. It rebuilds the same architecture in TensorFlow.js, loads the trained weights and applies the same preprocessing steps, so the model runs in the browser. On the four test images the deployed app gives the same classes as the notebook, with probabilities equal to within 0.002 (small differences come from how the browser decodes JPEG files).
 
 ## Disclaimer
 
