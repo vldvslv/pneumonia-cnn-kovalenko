@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pneumonia X-ray Classifier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pneumonia Classification Using Chest X-ray Images</h1>
+    <p class="desc">A customized convolutional neural network, trained from scratch on a limited and balanced chest X-ray dataset, classifies an uploaded image as <strong>Normal</strong> or <strong>Pneumonia</strong>. The model runs in your browser with TensorFlow.js, so the image is not sent to any server.</p>
+    <p class="author">Vladyslav Kovalenko &middot; UID 48995</p>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. Upload a chest X-ray</h2>
+      <label class="drop" id="drop" for="file">
+        <img id="preview" alt="Preview of the uploaded chest X-ray" hidden>
+        <span id="placeholder">Click to choose an image or drop it here<br><small>JPG, JPEG or PNG</small></span>
+      </label>
+      <input type="file" id="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+      <div class="buttons">
+        <button id="classify" class="primary" disabled>Classify Image</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Result</h2>
+      <p class="prediction" id="prediction">Prediction: &ndash;</p>
+      <div class="row"><span>Normal</span><div class="track"><div class="fill normal" id="barNormal"></div></div><span class="pct" id="pNormal">&ndash;</span></div>
+      <div class="row"><span>Pneumonia</span><div class="track"><div class="fill pneumonia" id="barPneumonia"></div></div><span class="pct" id="pPneumonia">&ndash;</span></div>
+      <p id="status">Loading...</p>
+      <details>
+        <summary>About the model</summary>
+        <ul>
+          <li>Input: 128 &times; 128 grayscale image, pixel values divided by 255.</li>
+          <li>Four convolution blocks (32, 64, 128, 128 filters; Conv 3&times;3, batch normalization, ReLU, max pooling 2&times;2), Flatten, Dropout 0.5, Dense 128 (ReLU), Dropout 0.3, Dense 1 (Sigmoid).</li>
+          <li>Output: probability of Pneumonia; Normal = 1 &minus; that probability; threshold 0.5.</li>
+          <li id="testMetrics">Trained on 280 images, validated on 60, tested on 60 independent images.</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+
+  <p class="disclaimer"><strong>Disclaimer:</strong> This application is for academic and research use only. It is not a medical diagnostic tool, it is not clinically validated and it must not be used to diagnose, treat or guide medical decisions. Do not upload images that contain private patient information.</p>
+</main>
+<script src="tf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
