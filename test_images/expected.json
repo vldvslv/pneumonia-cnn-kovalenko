@@ -1,0 +1,22 @@
+[
+ {
+  "file": "IM-0497-0001.jpeg",
+  "true": "Normal",
+  "p_pneumonia": 0.0003
+ },
+ {
+  "file": "NORMAL2-IM-1329-0001.jpeg",
+  "true": "Normal",
+  "p_pneumonia": 0.0152
+ },
+ {
+  "file": "person1590_bacteria_4175.jpeg",
+  "true": "Pneumonia",
+  "p_pneumonia": 0.9727
+ },
+ {
+  "file": "person957_virus_1629.jpeg",
+  "true": "Pneumonia",
+  "p_pneumonia": 0.9954
+ }
+]
