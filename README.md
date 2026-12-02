@@ -15,6 +15,7 @@ Design, training, evaluation and deployment of a customized convolutional neural
 | `pneumonia_cnn.keras` | Trained model (Keras format) |
 | `web_app/` | Deployed web application (static Hugging Face Space, TensorFlow.js): `index.html`, `app.js`, `style.css`, `manifest.json` + `weights.bin` (exported weights), `tf.min.js` |
 | `gradio_app/` | Gradio version of the interface (`app.py`, `requirements.txt`), the same interface that was tested in Colab |
+| `deployment_attempt_gradio_paid.png` | Screenshot of the Hugging Face "Create a new Space" page: Gradio SDK requires a paid plan, Static is free |
 | `test_images/` | Four test-set images (not used in training) with the notebook probabilities in `expected.json`, used to check the deployed app |
 
 ## Data
@@ -41,7 +42,7 @@ Input 128 × 128 × 1 (grayscale, pixels / 255). Four blocks Conv 3×3 → Batch
 
 ## Deployment
 
-Creating a Gradio Space on CPU hardware requires a paid Hugging Face plan (free accounts only get Gradio Spaces on ZeroGPU), so the public application is a free static Space. It rebuilds the same architecture in TensorFlow.js, loads the trained weights and applies the same preprocessing steps, so the model runs in the browser. On the four test images the deployed app gives the same classes as the notebook, with probabilities equal to within 0.002 (small differences come from how the browser decodes JPEG files).
+The Hugging Face page for creating a Space marks Gradio as "Paid" ("Gradio and Docker Spaces require a paid plan. Static Spaces stay free for everyone", see `deployment_attempt_gradio_paid.png`), so the public application is a free static Space. It rebuilds the same architecture in TensorFlow.js, loads the trained weights and applies the same preprocessing steps, so the model runs in the browser. On the four test images the deployed app gives the same classes as the notebook, with probabilities equal to within 0.0025 (small differences come from how the browser decodes JPEG files).
 
 ## Disclaimer
 
